@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberNexus — Auditoria, Patching e Compliance</title>
+  <meta name="description" content="CyberNexus: auditoria de sistemas, gestão de patches e consultoria em compliance para PME." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg-light:#0f172a;
+      --primary:#1e90ff;
+      --accent:#22d3ee;
+      --text:#e6eef7;
+      --muted:#a8b3c7;
+      --card:#0d1931;
+      --border:#1f2b46;
+      --success:#34d399;
+      --maxw:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif}
+    a{color:var(--accent);text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;
+      background:linear-gradient(0deg, rgba(11,18,32,0.7), rgba(11,18,32,0.95));
+      backdrop-filter:saturate(120%) blur(6px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{width:42px;height:42px}
+    .brand .name{font-weight:700;letter-spacing:0.6px}
+    .brand .tag{font-size:12px;color:var(--muted)}
+    .brand-link{display:flex;align-items:center;gap:14px}
+    .menu{display:flex;gap:18px}
+    .menu a{padding:8px 12px;border-radius:8px;color:var(--text)}
+    .menu a:hover{background:rgba(34,211,238,0.12)}
+    .cta{
+      background:linear-gradient(90deg, var(--accent), var(--primary));
+      color:#001; font-weight:700; padding:10px 14px; border-radius:10px;
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;overflow:hidden;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,0.12), transparent 60%),
+        radial-gradient(800px 400px at 10% 20%, rgba(30,144,255,0.15), transparent 60%),
+        linear-gradient(180deg, var(--bg-light), var(--bg));
+      border-bottom:1px solid var(--border);
+    }
+    .hero-inner{display:grid;grid-template-columns:1.1fr 0.9fr;gap:36px;padding:64px 0;align-items:center}
+    .headline{font-size:44px;line-height:1.1;margin:0 0 14px}
+    .sub{color:var(--muted);font-size:18px;margin:0 0 24px}
+    .pill{display:inline-flex;gap:8px;align-items:center;color:#001;background:rgba(34,211,238,0.25);border:1px solid rgba(34,211,238,0.5);border-radius:999px;padding:6px 10px;margin-bottom:14px}
+    .hero-cards{display:grid;gap:16px}
+    .card{
+      background:linear-gradient(180deg, rgba(13,25,49,0.8), rgba(13,25,49,1));
+      border:1px solid var(--border); border-radius:14px; padding:18px;
+    }
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Sections */
+    section{padding:56px 0;border-bottom:1px solid var(--border)}
+    .sec-title{font-size:28px;margin:0 0 10px}
+    .sec-sub{color:var(--muted);margin:0 0 26px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+    .feature h4{margin:0 0 8px}
+    .feature p{margin:0;color:var(--muted)}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .plan{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+    .plan h3{margin:0 0 6px}
+    .price{font-size:26px;font-weight:800;margin:4px 0 12px;background:linear-gradient(90deg,var(--accent),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .plan ul{list-style:none;padding:0;margin:0}
+    .plan li{margin:8px 0;color:var(--muted)}
+    .badge{display:inline-block;background:rgba(52,211,153,0.18);border:1px solid rgba(52,211,153,0.6);color:var(--success);padding:4px 8px;border-radius:999px;font-size:12px;margin-left:6px}
+
+    /* Calculator */
+    .calc{background:linear-gradient(180deg, rgba(13,25,49,0.85), rgba(13,25,49,1));border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:18px}
+    .calc label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+    .calc input[type="number"]{width:120px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+    .calc select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+    .calc .result{margin-top:12px;font-weight:800;font-size:18px}
+    .examples{margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* Ticker (rodapé discreto) */
+    .ticker-wrap{overflow:hidden;background:transparent;border-top:1px solid rgba(255,255,255,0.02);padding:8px 0}
+    .ticker{display:inline-block;white-space:nowrap;animation:scroll 22s linear infinite}
+    .ticker span{display:inline-block;padding:0 28px;color:var(--muted);font-size:13px}
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* Cookie banner */
+    .cookie{position:fixed;left:16px;right:16px;bottom:16px;background:linear-gradient(180deg, rgba(13,25,49,0.98), rgba(13,25,49,0.98));border:1px solid var(--border);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:80}
+    .cookie p{margin:0;color:var(--muted);font-size:14px}
+    .cookie button{padding:8px 12px;border-radius:8px;border:0;font-weight:700}
+
+    /* Proposal strip */
+    .proposal-strip{margin-top:28px;background:linear-gradient(90deg, rgba(34,211,238,0.06), rgba(30,144,255,0.04));border:1px solid rgba(255,255,255,0.03);padding:18px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .proposal-text{font-size:16px}
+    .proposal-actions{display:flex;gap:10px;align-items:center}
+
+    /* Footer */
+    footer{padding:34px 0;color:var(--muted)}
+    .foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+    .foot small{display:block}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero-inner{grid-template-columns:1fr}
+      .grid3, .pricing{grid-template-columns:1fr}
+      .menu{display:none}
+      .proposal-strip{flex-direction:column;align-items:stretch;text-align:center}
+      .hero-inner{padding:36px 0}
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <!-- Logo and brand: clickable to top -->
+      <a class="brand-link" href="#top" aria-label="Ir para o topo">
+        <div class="brand" style="margin:0">
+          <img src="logo.png" alt="Logotipo CyberNexus" />
+          <div>
+            <div class="name">CYBERNEXUS</div>
+            <div class="tag">Auditoria • Patching • Compliance</div>
+          </div>
+        </div>
+      </a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <!-- Anchors point to the correct section ids -->
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#precos">Planos</a>
+        <a class="cta" href="contacto1.1.html">Agendar auditoria</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <div class="pill" aria-hidden="true">
+          <span>•</span>
+          <span>Proteção inteligente para PME</span>
+        </div>
+        <h1 id="hero-title" class="headline">Unimos segurança, auditoria e compliance.</h1>
+        <p class="sub">Somos o ponto que conecta: proteção, consultoria em conformidade (GDPR, NIS2), auditoria de sistemas, gestão automatizada de patches e inovação digital.</p>
+        <p class="sub">CyberNexus ponto central de confiança.</p>
+        <div class="hero-cards" aria-hidden="true">
+          <div class="card">
+            <h3>Auditoria de sistemas</h3>
+            <p>Deteção de vulnerabilidades e relatório claro de prioridades.</p>
+          </div>
+          <div class="card">
+            <h3>Gestão de patches</h3>
+            <p>Atualizações contínuas e automatizadas para reduzir riscos.</p>
+          </div>
+          <div class="card">
+            <h3>Compliance</h3>
+            <p>Alinhamento com normas e regulamentos, sem complicações.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="CEO.png" alt="Rede digital protegida por escudo" style="border-radius:16px;border:1px solid var(--border)" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos">
+    <div class="container">
+      <h2 class="sec-title">Serviços</h2>
+      <p class="sec-sub">Soluções pensadas para PME: eficazes, escaláveis e orientadas a resultados.</p>
+      <div class="grid3">
+        <div class="feature">
+          <h4>Auditoria essencial</h4>
+          <p>Mapeamento de ativos, análise de riscos e recomendações de mitigação.</p>
+        </div>
+        <div class="feature">
+          <h4>Patching automatizado</h4>
+          <p>Correções contínuas em sistemas e aplicações críticas, com reporting.</p>
+        </div>
+        <div class="feature">
+          <h4>Consultoria em compliance</h4>
+          <p>GDPR, NIS2 e boas práticas — políticas, processos e evidências.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre nós -->
+  <section id="sobre">
+    <div class="container">
+      <h2 class="sec-title">Sobre a CyberNexus</h2>
+      <p class="sec-sub">Nascemos para simplificar a segurança digital e dar às PME a confiança que precisam para crescer.</p>
+      <div class="grid3">
+        <div class="feature">
+          <h4>Foco em resultados</h4>
+          <p>Indicadores mensais e relatórios que falam a linguagem do negócio.</p>
+        </div>
+        <div class="feature">
+          <h4>Tecnologia cloud</h4>
+          <p>Gestão remota, automatizada e escalável de endpoints.</p>
+        </div>
+        <div class="feature">
+          <h4>Proximidade</h4>
+          <p>Suporte humano, formação básica e planos adaptados ao contexto de cada cliente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section id="precos">
+    <div class="container">
+      <h2 class="sec-title">Planos e preços</h2>
+      <p class="sec-sub">Três níveis para diferentes necessidades. Todos incluem suporte remoto.</p>
+      <div class="pricing">
+        <div class="plan">
+          <h3>Básico</h3>
+          <div class="price">40 € / mês <span style="font-size:12px;color:var(--muted)">por empresa (até 5 eq.)</span></div>
+          <ul>
+            <li>Auditoria inicial</li>
+            <li>Patching crítico</li>
+            <li>Relatório simples</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Profissional<span class="badge">Mais escolhido</span></h3>
+          <div class="price">18 € / equipamento / mês</div>
+          <ul>
+            <li>Auditoria completa</li>
+            <li>Patching contínuo</li>
+            <li>Relatórios mensais</li>
+            <li>Alertas de incidentes</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Premium</h3>
+          <div class="price">14 € / equipamento / mês <span style="font-size:12px;color:var(--muted)">+ onboarding</span></div>
+          <ul>
+            <li>Compliance (GDPR, NIS2)</li>
+            <li>Consultoria estratégica</li>
+            <li>Formação básica</li>
+            <li>SLA prioritário</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Calculator -->
+      <div class="calc" aria-labelledby="calc-title">
+        <h3 id="calc-title" style="margin:0 0 8px">Calculador de preço</h3>
+        <label for="num-eq">Número de equipamentos</label>
+        <input id="num-eq" type="number" min="1" value="5" aria-label="Número de equipamentos" />
+
+        <label for="model" style="margin-top:10px">Modelo de preço</label>
+        <select id="model" aria-label="Modelo de preço">
+          <option value="auto">Escolher automaticamente pelo número de equipamentos</option>
+          <option value="micro">Micro — 40 € / mês por empresa (até 5 eq.)</option>
+          <option value="small">Small — 18 € / equipamento / mês</option>
+          <option value="medium">Medium — 14 € / equipamento / mês + onboarding 250 €</option>
+        </select>
+
+        <div style="margin-top:12px">
+          <button id="calc-btn" style="padding:8px 12px;border-radius:8px;border:0;background:linear-gradient(90deg,var(--accent),var(--primary));color:#001;font-weight:800">Calcular</button>
+        </div>
+
+        <div class="result" id="calc-result" aria-live="polite" style="display:none"></div>
+
+        <div class="examples" style="margin-top:8px">
+          <strong>Notas:</strong> Micro aplica-se automaticamente até 5 equipamentos. Small é o modelo por equipamento com descontos negociáveis a partir do 11.º equipamento. Medium inclui onboarding único para projetos maiores.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Proposal strip -->
+  <div class="container" style="padding:18px 0 0 0">
+    <div class="proposal-strip" role="region" aria-label="Solicitar proposta">
+      <div class="proposal-text">
+        <strong>Pronto para avançar?</strong>
+        <div style="color:var(--muted);margin-top:6px">Solicite uma proposta personalizada ou agende uma auditoria. Resposta em 24–48h.</div>
+      </div>
+      <div class="proposal-actions">
+        <a class="cta" href="contacto1.1.html">Solicitar proposta</a>
+        <a class="cta" href="contacto1.1.html" style="background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)">Agendar auditoria</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contactos -->
+  <section id="contactos">
+    <div class="container">
+      <h2 class="sec-title">Contacte-nos</h2>
+      <p class="sec-sub">Proteja o futuro da sua empresa com a CyberNexus.</p>
+      <div class="grid3">
+        <div class="feature">
+          <h4>Email</h4>
+          <p>contacto@cybernexus.pt</p>
+        </div>
+        <div class="feature">
+          <h4>Telefone</h4>
+          <p>+351 919 657 073</p>
+        </div>
+        <div class="feature">
+          <h4>Agendar auditoria</h4>
+          <p><a class="cta" href="contacto1.1.html">Solicitar proposta</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="container">
+      <div class="ticker" id="footer-ticker" aria-hidden="true">
+        <span>Protegemos os seus dados conforme GDPR.</span>
+        <span>Política de privacidade disponível mediante pedido.</span>
+        <span>Serviço sujeito a termos e condições.</span>
+        <span>Dados processados para fins de segurança e conformidade.</span>
+        <span>Contacto de segurança: security@cybernexus.pt.</span>
+        <span>Protegemos os seus dados conforme GDPR.</span>
+        <span>Política de privacidade disponível mediante pedido.</span>
+        <span>Serviço sujeito a termos e condições.</span>
+        <span>Dados processados para fins de segurança e conformidade.</span>
+        <span>Contacto de segurança: security@cybernexus.pt.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <div class="brand">
+        <img src="logo.png" alt="Logotipo CyberNexus" />
+        <div>
+          <div class="name">CYBERNEXUS</div>
+          <small>© 2025 CyberNexus. Todos os direitos reservados.</small>
+        </div>
+      </div>
+      <small>Privacidade • Termos • Segurança</small>
+    </div>
+  </footer>
+
+  <!-- Cookie banner -->
+  <div id="cookie" class="cookie" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+    <p>Usamos cookies para segurança e desempenho. Ao continuar, aceita-os.</p>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button id="cookie-manage" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);border-radius:8px;padding:8px 10px">Gerir</button>
+      <button id="cookie-accept" style="background:linear-gradient(90deg,var(--accent),var(--primary));border:0;color:#001;border-radius:8px;padding:8px 12px;font-weight:800">Aceitar</button>
+    </div>
+  </div>
+
+  <script>
+    // Cookie consent
+    (function(){
+      const cookieEl = document.getElementById('cookie');
+      const accept = document.getElementById('cookie-accept');
+      const manage = document.getElementById('cookie-manage');
+      if(localStorage.getItem('cyb_cookie') === 'accepted'){ cookieEl.style.display='none'; }
+      accept.addEventListener('click', ()=>{ localStorage.setItem('cyb_cookie','accepted'); cookieEl.style.display='none'; });
+      manage.addEventListener('click', ()=>{ alert('Preferências de cookies: essenciais ativados.'); });
+    })();
+
+    // Pricing calculator
+    (function(){
+      const numEqEl = document.getElementById('num-eq');
+      const modelEl = document.getElementById('model');
+      const btn = document.getElementById('calc-btn');
+      const resultEl = document.getElementById('calc-result');
+
+      function computePrice(numEq, modelChoice){
+        numEq = Math.max(1, Math.floor(numEq || 1));
+        const microFlat = 40;
+        const smallPer = 18;
+        const mediumPer = 14;
+        const mediumOnboarding = 250;
+
+        let smallEffective = smallPer;
+        if(numEq >= 11 && numEq <= 25) smallEffective = Math.round(smallPer * 0.9 * 100) / 100;
+        if(numEq >= 26) smallEffective = smallPer;
+
+        if(modelChoice === 'auto'){
+          if(numEq <= 5) modelChoice = 'micro';
+          else if(numEq <= 25) modelChoice = 'small';
+          else modelChoice = 'medium';
+        }
+
+        let breakdown = {model: modelChoice, monthly:0, onboarding:0, note:''};
+
+        if(modelChoice === 'micro'){
+          if(numEq > 5){
+            breakdown.monthly = microFlat;
+            breakdown.note = 'Micro aplica-se até 5 equipamentos. Para mais equipamentos, considere Small ou Medium.';
+          } else {
+            breakdown.monthly = microFlat;
+          }
+        } else if(modelChoice === 'small'){
+          if(numEq >= 26){
+            breakdown.monthly = Math.round(mediumPer * numEq * 100) / 100;
+            breakdown.note = 'Para 26+ equipamentos recomendamos o plano Medium (preço mostrado como referência).';
+          } else {
+            breakdown.monthly = Math.round(smallEffective * numEq * 100) / 100;
+            if(numEq >= 11 && numEq <= 25) breakdown.note = 'Desconto de 10% aplicado a partir do 11.º equipamento.';
+          }
+        } else if(modelChoice === 'medium'){
+          breakdown.monthly = Math.round(mediumPer * numEq * 100) / 100;
+          breakdown.onboarding = mediumOnboarding;
+        }
+
+        return breakdown;
+      }
+
+      function render(){
+        const num = parseInt(numEqEl.value, 10) || 1;
+        const model = modelEl.value;
+        const res = computePrice(num, model);
+        let html = '';
+        html += `Modelo: <span style="color:var(--accent);font-weight:700">${res.model.toUpperCase()}</span><br/>`;
+        html += `Custo mensal: <span style="color:var(--accent);font-weight:800">${res.monthly.toLocaleString('pt-PT', {style:'currency', currency:'EUR'})}</span><br/>`;
+        if(res.onboarding && res.onboarding > 0){
+          html += `Onboarding (uma vez): <span style="color:var(--muted);font-weight:700">${res.onboarding.toLocaleString('pt-PT', {style:'currency', currency:'EUR'})}</span><br/>`;
+        }
+        if(res.note) html += `<div style="margin-top:8px;color:var(--muted);font-size:13px">${res.note}</div>`;
+        html += `<div style="margin-top:8px;color:var(--muted);font-size:13px">Exemplo de cálculo: ${num} equipamento(s)</div>`;
+        resultEl.innerHTML = html;
+        resultEl.style.display = 'block';
+      }
+
+      btn.addEventListener('click', render);
+      numEqEl.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); render(); }
+      });
+      render();
+    })();
+
+    // Accessibility: ensure anchor links focus the target for keyboard users
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e){
+          const targetId = this.getAttribute('href').slice(1);
+          if(!targetId) return;
+          const target = document.getElementById(targetId);
+          if(target){
+            // allow default smooth scroll, then set focus for accessibility
+            setTimeout(()=> {
+              target.setAttribute('tabindex','-1');
+              target.focus({preventScroll:true});
+            }, 300);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
